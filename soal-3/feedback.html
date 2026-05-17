@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sampaikan feedback dan pengalaman wisata Anda di kawasan Gunung Merapi, Yogyakarta. Kami menghargai setiap masukan Anda." />
+  <title>Feedback | Wisata Alam Merapi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Hero */
+    .page-hero {
+      background-image: url('../pict/museum-sisa-hartaku.png');
+    }
+
+    /* Form section */
+    .form-section {
+      padding: 7rem 2rem 8rem;
+      background-image: url('../pict/background.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+    }
+
+    .form-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(250, 249, 246, 0.82);
+    }
+
+    .form-container {
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Form header */
+    .form-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .form-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: var(--charcoal);
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+
+    .form-header p {
+      font-size: 0.95rem;
+      opacity: 0.75;
+      line-height: 1.7;
+    }
+
+    /* Kartu form */
+    .form-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      box-shadow: 0 10px 50px rgba(55,61,63,0.1);
+    }
+
+    .form-group {
+      margin-bottom: 1.8rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      margin-bottom: 0.6rem;
+    }
+
+    label .required {
+      color: #c0846a;
+      margin-left: 3px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      border: 1.5px solid rgba(178, 172, 136, 0.45);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.7);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      color: var(--charcoal);
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="date"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--sage);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 0 3px rgba(178,172,136,0.18);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(55, 61, 63, 0.4);
+    }
+
+    select {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B2AC88' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1.2rem center;
+      background-size: 1.1rem;
+      padding-right: 3rem;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 140px;
+      line-height: 1.7;
+    }
+
+    /* Radio group */
+    .radio-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+    }
+
+    .radio-option {
+      position: relative;
+    }
+
+    .radio-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .radio-option label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1rem;
+      border: 1.5px solid rgba(178,172,136,0.4);
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,0.6);
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      text-transform: none;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .radio-option input[type="radio"]:checked + label {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: var(--offwhite);
+      font-weight: 500;
+    }
+
+    .radio-option label:hover {
+      border-color: var(--sage);
+      background: rgba(178,172,136,0.15);
+    }
+
+    .form-divider {
+      border: none;
+      border-top: 1px solid rgba(178,172,136,0.25);
+      margin: 2rem 0;
+    }
+
+    /* Submit */
+    .btn-submit {
+      width: 100%;
+      padding: 1.1rem;
+      background: var(--charcoal);
+      color: var(--offwhite);
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      margin-top: 2rem;
+    }
+
+    .btn-submit:hover {
+      background: var(--sage);
+      transform: translateY(-2px);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.78rem;
+      opacity: 0.55;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 650px) {
+      .radio-group { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .form-card { padding: 1.8rem; }
+      .radio-group { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav role="navigation" aria-label="Main Navigation">
+    <a href="index.html" class="logo">Wisata Alam Merapi</a>
+    <ul>
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="destinasi.html">Destinasi</a></li>
+      <li><a href="galeri.html">Galeri</a></li>
+      <li><a href="feedback.html" class="active" aria-current="page">Feedback</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <header class="page-hero" aria-label="Header Feedback">
+    <div class="page-hero-content">
+      <p class="eyebrow">Ceritakan Pengalaman Anda</p>
+      <h1>Kirim Pesan<br>& Feedback</h1>
+    </div>
+  </header>
+
+  <!-- FORM SECTION -->
+  <section class="form-section" id="feedback-form" aria-labelledby="form-title">
+    <div class="form-container">
+
+      <header class="form-header">
+        <p class="section-label">Feedback Anda Berarti</p>
+        <h2 id="form-title">Bagikan Kesan<br>Perjalanan Anda</h2>
+        <p>Setiap pengalaman dan saran Anda membantu kami meningkatkan kualitas wisata Merapi untuk semua pengunjung.</p>
+      </header>
+
+      <div class="form-card">
+        <form id="feedback-form-element" action="#" method="post" novalidate>
+
+          <!-- NAMA -->
+          <div class="form-group">
+            <label for="nama">Nama Lengkap <span class="required">*</span></label>
+            <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda" required autocomplete="name" />
+          </div>
+
+          <!-- EMAIL -->
+          <div class="form-group">
+            <label for="email">Alamat Email <span class="required">*</span></label>
+            <input type="email" id="email" name="email" placeholder="contoh@email.com" required autocomplete="email" />
+          </div>
+
+          <hr class="form-divider" />
+
+          <!-- TANGGAL KUNJUNGAN -->
+          <div class="form-group">
+            <label for="tanggal">Tanggal Kunjungan <span class="required">*</span></label>
+            <input type="date" id="tanggal" name="tanggal" required />
+          </div>
+
+          <!-- FREKUENSI KUNJUNGAN -->
+          <div class="form-group" role="group" aria-labelledby="frekuensi-label">
+            <label id="frekuensi-label">Frekuensi Kunjungan ke Merapi <span class="required">*</span></label>
+            <div class="radio-group">
+              <div class="radio-option">
+                <input type="radio" id="frek-pertama" name="frekuensi" value="pertama-kali" required />
+                <label for="frek-pertama">Pertama Kali</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" id="frek-2-3" name="frekuensi" value="2-3-kali" />
+                <label for="frek-2-3">2–3 Kali</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" id="frek-rutin" name="frekuensi" value="lebih-dari-3" />
+                <label for="frek-rutin">Lebih dari 3×</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- DESTINASI FAVORIT -->
+          <div class="form-group">
+            <label for="destinasi">Destinasi Favorit <span class="required">*</span></label>
+            <select id="destinasi" name="destinasi" required>
+              <option value="" disabled selected>Pilih destinasi favorit Anda</option>
+              <option value="lava-tour">Lava Tour Merapi</option>
+              <option value="bunker-kaliadem">Bunker Kaliadem</option>
+              <option value="museum-sisa-hartaku">Museum Sisa Hartaku</option>
+              <option value="bukit-klangon">Bukit Klangon</option>
+              <option value="semua">Semua Destinasi</option>
+            </select>
+          </div>
+
+          <hr class="form-divider" />
+
+          <!-- FEEDBACK -->
+          <div class="form-group">
+            <label for="feedback">Kesan & Saran <span class="required">*</span></label>
+            <textarea
+              id="feedback"
+              name="feedback"
+              placeholder="Ceritakan pengalaman Anda, hal yang paling berkesan, atau saran untuk perbaikan layanan wisata Merapi..."
+              required
+            ></textarea>
+          </div>
+
+          <!-- CHECKBOX NEWSLETTER -->
+          <div class="form-group" style="display: flex; align-items: center; gap: 0.8rem; margin-top: 1rem;">
+            <input type="checkbox" id="newsletter" name="newsletter" value="yes" style="width: 1.2rem; height: 1.2rem; accent-color: var(--sage); cursor: pointer;" />
+            <label for="newsletter" style="margin-bottom: 0; text-transform: none; letter-spacing: normal; font-weight: 400; cursor: pointer;">Saya ingin berlangganan newsletter dan info promo wisata terbaru.</label>
+          </div>
+
+          <!-- SUBMIT -->
+          <button type="submit" id="btn-submit-feedback" class="btn-submit" aria-label="Kirim feedback Anda">
+            Kirim Feedback
+          </button>
+
+          <p class="form-note">
+            <span style="color: #c0846a;">*</span> Wajib diisi
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="logo-footer">Wisata Alam Merapi</p>
+        <p>Panduan wisata alam dan budaya kawasan Gunung Merapi, Yogyakarta. Temukan keindahan di balik kekuatan alam.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="destinasi.html">Destinasi</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li>Jl. Kaliurang Km 25, Sleman, Yogyakarta</li>
+          <li>WhatsApp: +62 812-3456-7890</li>
+          <li>Instagram: <a href="https://www.instagram.com/wisatamerapi.id/" target="_blank">@wisatamerapi.id</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Wisata Alam Merapi. All rights reserved.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

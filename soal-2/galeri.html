@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Galeri foto keindahan Gunung Merapi — panorama alam, lava tour, bunker Kaliadem, museum, dan Bukit Klangon dalam tampilan estetik." />
+  <title>Galeri | Wisata Alam Merapi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Halaman galeri pakai background charcoal */
+    body {
+      background-color: var(--charcoal);
+    }
+
+    /* Navbar versi gelap untuk galeri */
+    nav {
+      background: rgba(55, 61, 63, 0.55);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* Hero halaman galeri */
+    .page-hero {
+      background-image: url('../pict/bukit-klangon.png');
+      background-position: center top;
+    }
+
+    /* Galeri section */
+    .gallery-section {
+      background-color: var(--charcoal);
+      padding: 5rem 2rem 8rem;
+    }
+
+    .gallery-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gallery-header {
+      text-align: center;
+      padding-bottom: 3.5rem;
+    }
+
+    .gallery-header .section-label {
+      color: var(--sage);
+    }
+
+    .gallery-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: var(--offwhite);
+      line-height: 1.25;
+    }
+
+    /* Grid polaroid */
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+
+    .polaroid {
+      background: var(--offwhite);
+      border-radius: var(--radius-md);
+      padding: 1rem 1rem 2rem;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4), 0 2px 8px rgba(0,0,0,0.3);
+      transition: transform 0.4s, box-shadow 0.4s;
+      position: relative;
+    }
+
+    .polaroid:nth-child(1) { transform: rotate(-1.5deg); }
+    .polaroid:nth-child(2) { transform: rotate(0.8deg); }
+    .polaroid:nth-child(3) { transform: rotate(-0.5deg); }
+    .polaroid:nth-child(4) { transform: rotate(1.2deg); }
+    .polaroid:nth-child(5) { transform: rotate(-0.9deg); }
+
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-10px) scale(1.02) !important;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 6px 16px rgba(0,0,0,0.35);
+      z-index: 10;
+    }
+
+    .polaroid-img-wrap {
+      width: 100%;
+      height: 260px;
+      overflow: hidden;
+      border-radius: 6px;
+      margin-bottom: 1.2rem;
+    }
+
+    .polaroid-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+
+    .polaroid:hover .polaroid-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .polaroid-caption {
+      text-align: center;
+    }
+
+    .polaroid-caption h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--charcoal);
+      margin-bottom: 0.3rem;
+    }
+
+    .polaroid-caption p {
+      font-size: 0.78rem;
+      color: var(--sage);
+      letter-spacing: 0.1em;
+    }
+
+    /* Foto featured (lebar penuh) */
+    .featured-photo {
+      margin: 3rem 0 0;
+      grid-column: 1 / -1;
+      transform: rotate(0.3deg) !important;
+    }
+
+    .featured-photo .polaroid-img-wrap {
+      height: 400px;
+    }
+
+    /* Quote band */
+    .quote-band {
+      background-image: url('../pict/jeep-lava-tour.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+
+    .quote-band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(55, 61, 63, 0.65);
+    }
+
+    .quote-band-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .quote-band-content blockquote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      color: var(--offwhite);
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    .quote-band-content cite {
+      display: block;
+      margin-top: 1.2rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--beige);
+      font-style: normal;
+    }
+
+    /* Footer galeri punya border atas */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    @media (max-width: 900px) {
+      .polaroid-grid { grid-template-columns: 1fr 1fr; gap: 1.8rem; }
+    }
+
+    @media (max-width: 600px) {
+      .polaroid-grid { grid-template-columns: 1fr; }
+      .polaroid:nth-child(n) { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav role="navigation" aria-label="Main Navigation">
+    <a href="index.html" class="logo">Wisata Alam Merapi</a>
+    <ul>
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="destinasi.html">Destinasi</a></li>
+      <li><a href="galeri.html" class="active" aria-current="page">Galeri</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <header class="page-hero" aria-label="Header Galeri">
+    <div class="page-hero-content">
+      <p class="eyebrow">Visual Merapi</p>
+      <h1>Galeri Foto<br>Keindahan Alam Merapi</h1>
+    </div>
+  </header>
+
+  <!-- GALLERY -->
+  <section class="gallery-section" id="galeri" aria-labelledby="gallery-title">
+    <div class="gallery-container">
+      <header class="gallery-header">
+        <p class="section-label">Koleksi Foto</p>
+        <h2 id="gallery-title">Momen yang Tak Terlupakan</h2>
+      </header>
+
+      <div class="polaroid-grid" role="list" aria-label="Galeri foto destinasi Merapi">
+
+        <figure class="polaroid" id="polaroid-lava-tour" role="listitem">
+          <div class="polaroid-img-wrap">
+            <img src="../pict/jeep-lava-tour.png"
+                 alt="Petualangan Jeep Lava Tour menyusuri jalur lahar Merapi"
+                 loading="lazy" />
+          </div>
+          <figcaption class="polaroid-caption">
+            <h3>Jeep Lava Tour</h3>
+            <p>Petualangan Off-road Merapi</p>
+          </figcaption>
+        </figure>
+
+        <figure class="polaroid" id="polaroid-bunker" role="listitem">
+          <div class="polaroid-img-wrap">
+            <img src="../pict/bunker-kali-adem.png"
+                 alt="Bunker Kaliadem, saksi bisu letusan Merapi 2006"
+                 loading="lazy" />
+          </div>
+          <figcaption class="polaroid-caption">
+            <h3>Bunker Kaliadem</h3>
+            <p>Monumen Peringatan Bersejarah</p>
+          </figcaption>
+        </figure>
+
+        <figure class="polaroid" id="polaroid-museum" role="listitem">
+          <div class="polaroid-img-wrap">
+            <img src="../pict/museum-sisa-hartaku.png"
+                 alt="Museum Sisa Hartaku, puing-puing bersejarah letusan Merapi 2010"
+                 loading="lazy" />
+          </div>
+          <figcaption class="polaroid-caption">
+            <h3>Museum Sisa Hartaku</h3>
+            <p>Kenangan di Balik Abu Merapi</p>
+          </figcaption>
+        </figure>
+
+        <figure class="polaroid featured-photo" id="polaroid-klangon" role="listitem">
+          <div class="polaroid-img-wrap">
+            <img src="../pict/bukit-klangon.png"
+                 alt="Panorama Bukit Klangon dengan latar Gunung Merapi yang megah"
+                 loading="lazy" />
+          </div>
+          <figcaption class="polaroid-caption">
+            <h3>Bukit Klangon</h3>
+            <p>Panorama 360° Merapi yang Memukau</p>
+          </figcaption>
+        </figure>
+
+        <figure class="polaroid" id="polaroid-alam" role="listitem">
+          <div class="polaroid-img-wrap">
+            <img src="../pict/background.png"
+                 alt="Keindahan alam kawasan lereng Gunung Merapi"
+                 loading="lazy" />
+          </div>
+          <figcaption class="polaroid-caption">
+            <h3>Lereng Merapi</h3>
+            <p style="color: #373D3F; font-weight: 500;">Alam yang Terus Bersemi</p>
+          </figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE BAND -->
+  <div class="quote-band" aria-hidden="true">
+    <div class="quote-band-content">
+      <blockquote>
+        "Setiap foto dari Merapi bukan sekadar gambar — ia adalah potongan waktu dari sebuah kekuatan alam yang tak pernah tidur."
+      </blockquote>
+      <cite>— Wisata Alam Merapi</cite>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="logo-footer">Wisata Alam Merapi</p>
+        <p>Panduan wisata alam dan budaya kawasan Gunung Merapi, Yogyakarta. Temukan keindahan di balik kekuatan alam.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="destinasi.html">Destinasi</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li>📍 Jl. Kaliurang Km 25, Sleman, Yogyakarta</li>
+          <li>📱 WhatsApp: +62 812-3456-7890</li>
+          <li>📸 Instagram: <a href="https://www.instagram.com/wisatamerapi.id/" target="_blank">@wisatamerapi.id</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Wisata Alam Merapi. All rights reserved.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

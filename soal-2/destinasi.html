@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Panduan lengkap destinasi wisata di kawasan Gunung Merapi – Lava Tour, Bunker Kaliadem, Museum Sisa Hartaku, dan Bukit Klangon." />
+  <title>Destinasi | Wisata Alam Merapi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Hero halaman destinasi */
+    .page-hero {
+      background-image: url('../pict/bukit-klangon.png');
+    }
+
+    /* Grid kartu destinasi */
+    .destination-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+
+    .dest-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 6px 32px rgba(55, 61, 63, 0.1);
+      background: var(--offwhite);
+      transition: transform 0.35s, box-shadow 0.35s;
+    }
+
+    .dest-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 48px rgba(55, 61, 63, 0.16);
+    }
+
+    .dest-card-img-wrap {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .dest-card-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+
+    .dest-card:hover .dest-card-img {
+      transform: scale(1.04);
+    }
+
+    .dest-card-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 50px;
+      padding: 0.3rem 1rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+    }
+
+    .dest-card-body {
+      padding: 2rem 2rem 2.5rem;
+    }
+
+    .dest-card-body .dest-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.6rem;
+    }
+
+    .dest-card-body h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--charcoal);
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+
+    .dest-card-body p {
+      font-size: 0.9rem;
+      line-height: 1.85;
+      opacity: 0.8;
+      margin-bottom: 1rem;
+    }
+
+    .dest-info-row {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(178,172,136,0.25);
+    }
+
+    .dest-info-item {
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    .dest-info-item strong {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage);
+      opacity: 1;
+      margin-bottom: 0.2rem;
+    }
+
+    /* Tips section */
+    .tips-section {
+      background-color: var(--beige);
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .tip-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .tip-card .tip-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .tip-card h3 {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+    }
+
+    .tip-card p {
+      font-size: 0.8rem;
+      line-height: 1.7;
+      opacity: 0.75;
+    }
+
+    @media (max-width: 900px) {
+      .destination-grid { grid-template-columns: 1fr; }
+      .tips-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .tips-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav role="navigation" aria-label="Main Navigation">
+    <a href="index.html" class="logo">Wisata Alam Merapi</a>
+    <ul>
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="destinasi.html" class="active" aria-current="page">Destinasi</a></li>
+      <li><a href="galeri.html">Galeri</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <header class="page-hero" aria-label="Header Destinasi">
+    <div class="page-hero-content">
+      <p class="eyebrow">Panduan Wisata</p>
+      <h1>Destinasi Pilihan<br>di Kawasan Merapi</h1>
+    </div>
+  </header>
+
+  <!-- DESTINATIONS -->
+  <section class="section" id="destinasi" aria-labelledby="dest-title">
+    <div class="container">
+      <p class="section-label">Explore</p>
+      <h2 class="section-title" id="dest-title">Empat Destinasi Unggulan</h2>
+      <div class="destination-grid">
+
+        <!-- LAVA TOUR -->
+        <article class="dest-card" id="lava-tour">
+          <div class="dest-card-img-wrap">
+            <img src="../pict/jeep-lava-tour.png" alt="Jeep Lava Tour Merapi" class="dest-card-img" loading="lazy" />
+            <span class="dest-card-badge">Paling Populer</span>
+          </div>
+          <div class="dest-card-body">
+            <p class="dest-tag">Petualangan Alam</p>
+            <h2>Lava Tour Merapi</h2>
+            <p>Lava Tour Merapi adalah petualangan berkendara menggunakan jeep off-road yang akan membawa Anda menelusuri jalur berpasir bekas aliran lahar dingin pasca letusan 2010. Anda akan melewati sungai-sungai yang penuh dengan material vulkanik, melewati desa-desa yang pernah tertimbun abu, dan menyaksikan langsung keganasan alam yang telah membentuk ulang wajah lereng Merapi.</p>
+            <p>Dalam perjalanan, Anda akan singgah di beberapa titik ikonik seperti Bunker Kaliadem, Museum Sisa Hartaku, dan tebing-tebing lahar yang dramatis. Setiap sudut perjalanan menawarkan perspektif baru tentang betapa dahsyat dan megahnya kekuatan alam yang dimiliki Merapi. Pengalaman ini menjadi salah satu aktivitas wisata paling berkesan di Yogyakarta yang tidak akan pernah terlupakan.</p>
+            <p>Tour tersedia setiap hari mulai pukul 05.00 hingga 17.00 WIB, dengan durasi perjalanan antara 2 hingga 4 jam tergantung paket yang dipilih.</p>
+            <div class="dest-info-row">
+              <div class="dest-info-item"><strong>Harga</strong>Mulai Rp 350.000</div>
+              <div class="dest-info-item"><strong>Durasi</strong>2–4 Jam</div>
+              <div class="dest-info-item"><strong>Kapasitas</strong>4–6 orang/jeep</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- BUNKER KALIADEM -->
+        <article class="dest-card" id="bunker-kaliadem">
+          <div class="dest-card-img-wrap">
+            <img src="../pict/bunker-kali-adem.png" alt="Bunker Kaliadem Merapi" class="dest-card-img" loading="lazy" />
+          </div>
+          <div class="dest-card-body">
+            <p class="dest-tag">Situs Bersejarah</p>
+            <h2>Bunker Kaliadem</h2>
+            <p>Bunker Kaliadem adalah sebuah tempat perlindungan bawah tanah yang dibangun oleh pemerintah sebagai antisipasi atas ancaman awan panas Merapi. Ironisnya, tempat yang seharusnya melindungi ini justru menjadi saksi bisu tragedi pada letusan Juni 2006, ketika dua relawan yang berlindung di dalamnya meninggal dunia akibat awan panas yang berhasil menembus masuk ke dalam bunker.</p>
+            <p>Kini, Bunker Kaliadem berdiri sebagai monumen peringatan yang menyentuh hati — sebuah pengingat tentang kebesaran dan keganasan alam yang tidak dapat ditaklukkan. Dinding-dindingnya yang hangus dan ruangannya yang senyap menjadi cerita tersendiri yang membuat bulu kuduk berdiri saat memasuki ruangannya. Lokasinya berada di ketinggian sekitar 1.100 mdpl, menyuguhkan panorama lereng Merapi yang sangat fotogenik.</p>
+            <p>Kawasan ini dapat diakses menggunakan jeep lava tour atau kendaraan bermotor standar saat kondisi gunung aman, dan menjadi salah satu lokasi foto favorit para pengunjung.</p>
+            <div class="dest-info-row">
+              <div class="dest-info-item"><strong>Ketinggian</strong>±1.100 mdpl</div>
+              <div class="dest-info-item"><strong>Akses</strong>Jeep / Motor</div>
+              <div class="dest-info-item"><strong>Tiket</strong>Rp 10.000</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- MUSEUM SISA HARTAKU -->
+        <article class="dest-card" id="museum-sisa-hartaku">
+          <div class="dest-card-img-wrap">
+            <img src="../pict/museum-sisa-hartaku.png" alt="Museum Sisa Hartaku Merapi" class="dest-card-img" loading="lazy" />
+          </div>
+          <div class="dest-card-body">
+            <p class="dest-tag">Museum & Edukasi</p>
+            <h2>Museum Sisa Hartaku</h2>
+            <p>Museum Sisa Hartaku, yang berarti "Sisa Hartaku" atau "Sisa Milikku", adalah museum luar biasa yang didirikan di atas puing-puing rumah yang hancur terkena dampak letusan Merapi tahun 2010. Bukan museum konvensional dengan lemari kaca, museum ini justru memajang benda-benda sehari-hari milik warga yang menjadi saksi bisu bencana — perabot rumah tangga yang meleleh, rangka sepeda motor yang terpanggang, dan perlengkapan dapur yang bercampur dengan abu vulkanik tebal.</p>
+            <p>Didirikan oleh Bapak Kimin, seorang warga lokal yang selamat dari bencana tersebut, museum ini berdiri sebagai bentuk penghormatan terhadap perjuangan komunitas Merapi. Pengunjung akan merasakan suasana yang sungguh mengharukan saat menyaksikan bagaimana sebuah kehidupan yang lengkap dapat luluh lantak dalam hitungan menit oleh kekuatan gunung berapi.</p>
+            <p>Museum ini buka setiap hari dan biasanya menjadi titik pemberhentian wajib dalam paket Lava Tour Merapi, menjadikannya salah satu destinasi edukasi terbaik di kawasan lereng Merapi.</p>
+            <div class="dest-info-row">
+              <div class="dest-info-item"><strong>Jam Buka</strong>07.00–17.00</div>
+              <div class="dest-info-item"><strong>Tiket</strong>Sukarela</div>
+              <div class="dest-info-item"><strong>Tipe</strong>Museum Terbuka</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- BUKIT KLANGON -->
+        <article class="dest-card" id="bukit-klangon">
+          <div class="dest-card-img-wrap">
+            <img src="../pict/bukit-klangon.png" alt="Bukit Klangon Merapi" class="dest-card-img" loading="lazy" />
+            <span class="dest-card-badge" style="background: rgba(178,172,136,0.7); color: #FAF9F6;">Sunrise Point</span>
+          </div>
+          <div class="dest-card-body">
+            <p class="dest-tag">Panorama & Alam</p>
+            <h2>Bukit Klangon</h2>
+            <p>Bukit Klangon adalah salah satu spot terbaik untuk menyaksikan keindahan Gunung Merapi dari jarak dekat yang relatif aman. Berlokasi di perbatasan antara Daerah Istimewa Yogyakarta dan Provinsi Jawa Tengah, bukit ini menawarkan panorama 360 derajat yang luar biasa — dengan Merapi yang gagah menjulang di satu sisi dan pemandangan Kota Yogyakarta yang terhampar indah di sisi lainnya.</p>
+            <p>Bukit Klangon paling banyak dikunjungi saat fajar, ketika langit perlahan berubah menjadi gradasi keemasan dan siluet puncak Merapi muncul dengan dramatis di balik kabut pagi. Lokasinya yang berada di ketinggian sekitar 1.150 mdpl membuat suhu udaranya terasa lebih sejuk dan segar, menjadikannya tempat yang sempurna untuk berkemah dan menikmati suasana alam yang tenang dan damai.</p>
+            <p>Fasilitas di Bukit Klangon terus berkembang dengan tersedianya warung makan, toilet umum, area parkir yang cukup luas, serta spot-spot foto instagramable dengan latar belakang Gunung Merapi yang epik.</p>
+            <div class="dest-info-row">
+              <div class="dest-info-item"><strong>Ketinggian</strong>±1.150 mdpl</div>
+              <div class="dest-info-item"><strong>Terbaik</strong>Sunrise 05.30</div>
+              <div class="dest-info-item"><strong>Tiket</strong>Rp 15.000</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS SECTION -->
+  <section class="section tips-section" aria-labelledby="tips-title">
+    <div class="container">
+      <p class="section-label">Tips Perjalanan</p>
+      <h2 class="section-title" id="tips-title">Persiapan Sebelum<br>Berkunjung</h2>
+      <div class="tips-grid">
+        <article class="tip-card">
+          <div class="tip-icon">🕔</div>
+          <h3>Waktu Terbaik</h3>
+          <p>Kunjungi di musim kemarau (April–Oktober) untuk cuaca cerah dan jarak pandang maksimal ke puncak.</p>
+        </article>
+        <article class="tip-card">
+          <div class="tip-icon">👟</div>
+          <h3>Perlengkapan</h3>
+          <p>Kenakan sepatu tertutup, jaket, dan masker. Medan berbatu dan debu vulkanik bisa menjadi tantangan tersendiri.</p>
+        </article>
+        <article class="tip-card">
+          <div class="tip-icon">📡</div>
+          <h3>Cek Status</h3>
+          <p>Selalu cek status aktivitas vulkanik Merapi sebelum berkunjung melalui situs BPPTKG atau halaman Status kami.</p>
+        </article>
+        <article class="tip-card">
+          <div class="tip-icon">📷</div>
+          <h3>Kamera Siap</h3>
+          <p>Pastikan baterai dan memori kamera penuh. Setiap sudut kawasan Merapi adalah potret alam yang luar biasa indah.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="logo-footer">Wisata Alam Merapi</p>
+        <p>Panduan wisata alam dan budaya kawasan Gunung Merapi, Yogyakarta. Temukan keindahan di balik kekuatan alam.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="destinasi.html">Destinasi</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li>📍 Jl. Kaliurang Km 25, Sleman, Yogyakarta</li>
+          <li>📱 WhatsApp: +62 812-3456-7890</li>
+          <li>📸 Instagram: <a href="https://www.instagram.com/wisatamerapi.id/" target="_blank">@wisatamerapi.id</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Wisata Alam Merapi. All rights reserved.</span>
+    </div>
+  </footer>
+
+</body>
+</html>
